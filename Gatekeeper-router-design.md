@@ -52,7 +52,7 @@ This is a very flexible, powerfull and simple approach for defining our needed r
 
 For this component we have adopted a layered design, instigated by the `rack` framework \cite(rack). This framework is an interface to the application server in `ruby` and is very simple: any `ruby` object can be a `rack` application, as long as it implements the `call` method, receiving a `hash` with the enviroment (calling URL, parameters, etc.). Well known examples of its usage are the `sinatra` and `ruby-on-rails` frameworks, which both sit on top of it. @Fig:rack_app shows a generic diagram of such application.
 
-![rack_app](/uploads/70bf1b32ad363285232fb490a52c9d22/rack_app.png)
+![rack_app](images/rack_app.png)
 
 #Fig:rack_app
 
@@ -60,7 +60,7 @@ Each `rack` application can do some processing (e.g., calling an external compon
 
 These applications can be layered, to provide more complex features (see @Fig:rack_of_apps).
 
-![rack_apps_stack](/uploads/1e6befd4fd6098f0acb73d4237fdfe4b/rack_apps_stack.png)
+![rack_apps_stack](images/rack_apps_stack.png)
 
 #Fig:rack_of_apps
 
