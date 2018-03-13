@@ -1,24 +1,6 @@
-## Gatekeeper
-This sub-section presents the relevant details of the design, implementation and configuration of the **Gatekeeper**.
+This wiki page presents the relevant details of the design and implementation of the **Router**.
 
-### API Gateway
-The API Gateway comprises the **Security Gateway** and the **Router**.
-
-The `nginx`configuration is very simple, like is shown in @Fig:nginx_conf.
-
-```shell
-        location /api/ {
-                resolver 127.0.0.11;
-                set $api http://tng-api-gtw:5000$uri$is_args$query_string;
-                proxy_pass $api;
-                proxy_set_header Host $host;
-                proxy_pass_request_headers on;
-                proxy_pass_request_body on;
-                proxy_hide_header Public-key-pins;
-        }
-```
-
-### Router 
+# Configuration 
 
 The Router component is configured with the routes shown in @Fig:routes.
 
@@ -50,19 +32,17 @@ This is a very flexible, powerfull and simple approach for defining our needed r
 ...
 ```
 
+# Implementation
+
 For this component we have adopted a layered design, instigated by the `rack` framework \cite(rack). This framework is an interface to the application server in `ruby` and is very simple: any `ruby` object can be a `rack` application, as long as it implements the `call` method, receiving a `hash` with the enviroment (calling URL, parameters, etc.). Well known examples of its usage are the `sinatra` and `ruby-on-rails` frameworks, which both sit on top of it. @Fig:rack_app shows a generic diagram of such application.
 
 ![rack_app](images/rack_app.png)
 
-#Fig:rack_app
+Each `rack` application can do some processing (e.g., calling an external component, like it is exemplified in the request of @Fig:rack_app) before calling the next application in the rack or just forward the call (e.g., like it is exemplified in the response of the figure below).
 
-Each `rack` application can do some processing (e.g., calling an external component, like it is exemplified in the request of @Fig:rack_app) before calling the next application in the rack or just forward the call (e.g., like it is exemplified in the response of @Fig:rack_app).
-
-These applications can be layered, to provide more complex features (see @Fig:rack_of_apps).
+These applications can be layered, to provide more complex features (see the figure below).
 
 ![rack_apps_stack](images/rack_apps_stack.png)
-
-#Fig:rack_of_apps
 
 In the case of the Router, the following `rack` applications are used:
 
