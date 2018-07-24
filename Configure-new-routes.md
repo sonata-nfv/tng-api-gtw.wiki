@@ -1,0 +1,1 @@
+We are using the [`sinatra`](http://sinatrarb.com/) way of representing `URL` parameters, i.e., `:api_root`, `:record_uuid`, etc.
