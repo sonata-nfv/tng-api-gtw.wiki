@@ -9,11 +9,14 @@ Anonynous users are users that do not yet posess a token. Anonymous users can ha
 
 * **User creation:**
 * **User login:**
+* **Any other endpoint:**
 
 # Authenticated user
 Authenticated users posess a token that they use in each request they do to the API, passing the token in the `Authorization` HTTP header, as a `bearer` token.
 
+* **User creation:**
 * **User view:**
 * **User update:**
 * **User deletion:**
 * **User logout:**
+* **Any other endpoint:**
