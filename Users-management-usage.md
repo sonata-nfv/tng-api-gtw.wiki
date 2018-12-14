@@ -18,8 +18,8 @@ Authenticated users posess a token that they use in each request they do to the 
 
 |**Action**|**Verb**|**Endpoint**|**Comments**|
 |:---------------:|:------:|----------------------------------|------------------------------|
-|User creation|POST|`/api/v3/users`|User creation must obviously be done by an anonymous user; the data stored on the user is returned|
-|User view|GET|`/api/v3/users`||
+|User creation|POST|`/api/v3/users`|When the user creation is done by an authenticated user and this user plays the role of an `admin`, the created user can be created also with the `admin` role; the data stored on the user is returned|
+|User view|GET|`/api/v3/users`|when the authenticated user has the `admin` role, all users data is returned; otherwise, only the authenticated user data is returned. The `password` field is never shown|
 |User update|PATCH|`/api/v3/users`||
 |User deletion|DELETE|`/api/v3/users`||
 |User logout|DELETE|`/api/v3/sessions`||
