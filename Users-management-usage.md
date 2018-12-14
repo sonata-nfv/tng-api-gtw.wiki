@@ -12,7 +12,7 @@ Anonynous users are users that do not yet posess a token. Anonymous users can ha
 |User creation|POST|`/api/v3/users`|User creation must obviously be done by an anonymous user; the data stored on the user is returned|
 |User login|POST|`/api/v3/sessions`| the user login; the login process, if successfull, returns a token that then turn the user into an authenticated user, when the token is sent with any other request|
 
-Any other endpoint or verb used without an authentication token should result in an error being returned (mostly `401`, `401 Unauthorized`).
+Any other endpoint or verb used without an authentication token should result in an error being returned (mostly `401 Unauthorized`).
 
 # Authenticated user
 Authenticated users posess a token that they use in each request they do to the API, passing the token in the `Authorization` HTTP header, as a `bearer` token.
@@ -25,5 +25,5 @@ Authenticated users posess a token that they use in each request they do to the 
 |User deletion|DELETE|`/api/v3/users`||
 |User logout|DELETE|`/api/v3/sessions`||
 
-Any other endpoint or verb used should result in an error being returned (mostely `403` `Forbidden`).
+Any other endpoint or verb used should result in an error being returned (mostely `403 Forbidden`).
 
