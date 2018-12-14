@@ -20,8 +20,8 @@ Authenticated users posess a token that they use in each request they do to the 
 |:---:|:---:|----------------------------------|---|
 |User creation|POST|`/api/v3/users`|When the user creation is done by an authenticated user and this user plays the role of an `admin`, the created user can be created also with the `admin` role; the data stored on the user is returned|
 |User view|GET|`/api/v3/users`|when the authenticated user has the `admin` role, all users data is returned; otherwise, only the authenticated user data is returned. The `password` field is never shown|
-|User update|PATCH|`/api/v3/users`||
-|User deletion|DELETE|`/api/v3/users`||
-|User logout|DELETE|`/api/v3/sessions`||
+|User update|PATCH|`/api/v3/users`|Only authenticated users with the role `admmin` can update other users's data, which includes making them part of the `admin` role. Users with the other roles can only update their own data|
+|User deletion|DELETE|`/api/v3/users`|Only authenticated users with the role `admmin` can delete other users's data. Users with the other roles can only delete their own data.|
+|User logout|DELETE|`/api/v3/sessions`|Logging out means destroying the session that was created by logging in|
 |*|*|*|Any other endpoint or verb used should result in an error being returned (mostely `403 Forbidden`)|
 
