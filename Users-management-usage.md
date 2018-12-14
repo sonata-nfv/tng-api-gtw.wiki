@@ -19,9 +19,9 @@ Authenticated users posess a token that they use in each request they do to the 
 |**Action**|**Verb**|**Endpoint**|**Comments**|
 |:---------------:|:------:|----------------------------------|------------------------------|
 |User creation|POST|`/api/v3/users`|User creation must obviously be done by an anonymous user; the data stored on the user is returned|
-|User view||||
-|User update||||
-|User deletion||||
-|User logout||||
+|User view|GET|`/api/v3/users`||
+|User update|PATCH|`/api/v3/users`||
+|User deletion|DELETE|`/api/v3/users`||
+|User logout|DELETE|`/api/v3/sessions`||
 |Any other||||
 
