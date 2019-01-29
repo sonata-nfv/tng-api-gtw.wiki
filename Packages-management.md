@@ -33,50 +33,28 @@ The response will be something like
 
 ```json
 {
-  "username":"me",
-  "name":"My self",
-  "email":"me@me.com",
-  "role": {
-    "role":"developer",
-    "description":"Developer role"
-  },
-  "status":"active",
-  "created_at":"2019-01-29T11:19:00.601Z",
-  "updated_at":"2019-01-29T11:19:00.601Z"
+  "package_process_uuid":"591cfd0e-2591-470a-9438-721c010b2e51",
+  "status":"running",
+  "error_msg":null
 }
 ```
 
-### Logging in
-User login can be done like the following.
-
-The request will be something like
+### Checking the status of the unpacking
+The package unpacking process keeps running after the package has been uploaded. To know the result of that process, the request will be something like
 
 ```sh
-$ curl -X POST https://<platform IP address>/api/v3/users/sessions \
-> -d '{"username":"me", "password":"m3"}' 
+$ curl https://<platform IP address>/api/v3/packages/status/<package_process_uuid>
 ```
 
 The response will be something like
 
 ```json
 {
-  "token":"eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Im1lIiwibmFtZSI6Ik15IHNlbGYiLCJyb2xlIjoiZGV2ZWxvcGVyIiwiZW1haWwiOiJtZUBtZS5jb20iLCJsb2dpbl90aW1lIjoiMjAxOS0wMS0yOSAxMToyNjo1MyArMDAwMCIsImV4cGlyYXRpb25fdGltZSI6IjIwMTktMDEtMjkgMTI6MjY6NTMgKzAwMDAifQ.EYftj6NEZgsDo1VJpSM30V8FKzze8Ms6RMjHOU6Xg3A"
+  
 }
 ```
 
-This `token` is used for authentication in the other endpoints.
 
-# Authenticated user
-Authenticated users posess a token that they use in each request they do to the API, passing the token in the `Authorization` HTTP header, as a `bearer` token.
-
-|**Action**|**Verb**|**Endpoint**|**Comments**|
-|:---:|:---:|----------------------------------|---|
-|User creation|POST|`/api/v3/users`|When the user creation is done by an authenticated user and this user plays the role of an `admin`, the created user can be created also with the `admin` role; the data stored on the user is returned|
-|User view|GET|`/api/v3/users`|when the authenticated user has the `admin` role, all users data is returned; otherwise, only the authenticated user data is returned. The `password` field is never shown|
-|User update|PATCH|`/api/v3/users`|Only authenticated users with the role `admmin` can update other users's data, which includes making them part of the `admin` role. Users with the other roles can only update their own data|
-|User deletion|DELETE|`/api/v3/users`|Only authenticated users with the role `admmin` can delete other users's data. Users with the other roles can only delete their own data.|
-|User logout|DELETE|`/api/v3/sessions`|Logging out means destroying the session that was created by logging in|
-|*|*|*|Any other endpoint or verb used should result in an error being returned (mostely `403 Forbidden`)|
 
 $ curl https://int-sp-ath.5gtango.eu/api/v3/packages
 
