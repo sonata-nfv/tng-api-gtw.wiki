@@ -11,20 +11,21 @@ Uploading a package is an operation for **authenticated users** (see [Users mana
 |**Action**|**Verb**|**Endpoint**|**Comments**|
 |:----:|:---:|---------------------------------------------------|---|
 |Package uploading|POST|`/api/v3/packages`|Package uploading must be done by an authenticated user. It returns a JSON with the unpacking process id (and status) that can be used in other calls|
-|Package unpacking status|GET|`/api/v3/packages/status/:unpackaging_process_uuid`|Package unpacking process status|
+|Package unpacking status|GET|`/api/v3/packages/status/:process_uuid`|Package unpacking process status|
 
 ## Examples
 This sub-section lists examples of usage of the above described endpoints.
 
-### Creating a user
-Creating a user is accomplished by the following request and response.
-
-The request will be something like
+### Uploading a package
+Assuming the package is in the same folder where the command is executed and is name `package.tgo`, the request will be something like
 
 ```sh
-$ curl -X POST https://<platform IP address>/api/v3/users \
-> -d '{"username":"me", "password":"m3", "name":"My self", "role":"developer", "email":"me@me.com"}' 
-```
+$ curl -X POST https://<platform IP address>/api/v3/packages \
+> -F package=@./package.tgo \
+> -F callback_url=http//example.com/call-back \
+> -F layer=''
+> -F format=5GTANGO
+> -F skip_store=false
 
 The response will be something like
 
