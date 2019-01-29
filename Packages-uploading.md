@@ -6,7 +6,7 @@ In 5GTANGO, assets like Network Services Descriptors (NSDs), Virtual Network Fun
 Uploading packages is an inherently asynchronous process, given its possible big size.
 
 # Uploading a package
-Anonynous users are users that do not yet posess a token. Anonymous users can have access to the following APIs.
+Uploading a package is an operation for **authenticated users** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)).
 
 |**Action**|**Verb**|**Endpoint**|**Comments**|
 |:----:|:---:|---------------------------------------------------|---|
