@@ -13,6 +13,36 @@ Anonynous users are users that do not yet posess a token. Anonymous users can ha
 |User login|POST|`/api/v3/sessions`| the user login; the login process, if successfull, returns a token that then turn the user into an authenticated user, when the token is sent with any other request|
 |*|*|*|Any other endpoint or verb used without an authentication token should result in an error being returned (mostly `401 Unauthorized`)|
 
+## Examples
+This sub-section lists examples of usage of the above described endpoints.
+
+### Creating a user
+Creating a user is accomplished by the following request and response.
+
+The request will be something like
+
+```sh
+$ curl -X POST https://<platform IP address>/api/v3/users \
+> -d '{"username":"me", "password":"m3", "name":"My self", "role":"developer", "email":"me@me.com"}' 
+```
+
+The response will be something like
+
+```Json
+{
+  "username":"me",
+  "name":"My self",
+  "email":"me@me.com",
+  "role": {
+    "role":"developer",
+    "description":"Developer role"
+  },
+  "status":"active",
+  "created_at":"2019-01-29T11:19:00.601Z",
+  "updated_at":"2019-01-29T11:19:00.601Z"
+}
+```
+
 # Authenticated user
 Authenticated users posess a token that they use in each request they do to the API, passing the token in the `Authorization` HTTP header, as a `bearer` token.
 
@@ -24,4 +54,3 @@ Authenticated users posess a token that they use in each request they do to the 
 |User deletion|DELETE|`/api/v3/users`|Only authenticated users with the role `admmin` can delete other users's data. Users with the other roles can only delete their own data.|
 |User logout|DELETE|`/api/v3/sessions`|Logging out means destroying the session that was created by logging in|
 |*|*|*|Any other endpoint or verb used should result in an error being returned (mostely `403 Forbidden`)|
-
