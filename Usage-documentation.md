@@ -5,4 +5,4 @@ For your convenience, this page is just the entry point to the remaining usage d
 * [Configure NGINx's upstreams](configure-nginxs-upstreams);
 * [Configure new routes](configure-new-routes);
 * [Users management](users-management-usage);
-* [Packages uploading](packages-uploading);
+* [Packages management](packages-uploading);
