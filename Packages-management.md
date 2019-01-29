@@ -3,10 +3,10 @@ This page explains the usage of the Gatekeeper in uploading packages.
 # Context 
 In 5GTANGO, assets like Network Services Descriptors (NSDs), Virtual Network Functions Descriptors (VNFDs), Test Descriptors (TDs), etc., enter the Catalogue aggregated in a **package**. These packages are generated and understood by the [tng-sdk-package](https://github.com/sonata-nfv/tng-sdk-package) component.
 
-Uploading packages is an inherently asynchronous process, given its possible big size.
+Uploading packages is an inherently asynchronous process, given its possible big size. The other operations are synchronous.
 
-# Uploading a package
-Uploading a package is an operation for **authenticated users** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)).
+# Package management
+Uploading a package is an operation for **authenticated users** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)). It is common to both the Service Platform and the Verification and Validation Platform, and therefore is implemented in the [tng-sdk-common](https://github.com/sonata-nfv/tng-sdk-common).
 
 |**Action**|**Verb**|**Endpoint**|**Comments**|
 |:----:|:---:|---------------------------------------------------|---|
