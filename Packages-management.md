@@ -5,14 +5,13 @@ In 5GTANGO, assets like Network Services Descriptors (NSDs), Virtual Network Fun
 
 Uploading packages is an inherently asynchronous process, given its possible big size. The other operations are synchronous.
 
-# Package management
+# Package uploading
 Uploading a package is an operation for **authenticated users** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)). It is common to both the Service Platform and the Verification and Validation Platform, and therefore is implemented in the [tng-sdk-common](https://github.com/sonata-nfv/tng-sdk-common).
 
 |**Action**|**Verb**|**Endpoint**|**Comments**|
 |:----:|:---:|---------------------------------------------------|---|
-|Package uploading|POST|`/api/v3/packages`|User creation must obviously be done by an anonymous user; the data stored on the user is returned|
-|User login|POST|`/api/v3/sessions`| the user login; the login process, if successfull, returns a token that then turn the user into an authenticated user, when the token is sent with any other request|
-|*|*|*|Any other endpoint or verb used without an authentication token should result in an error being returned (mostly `401 Unauthorized`)|
+|Package uploading|POST|`/api/v3/packages`|Package uploading must be done by an authenticated user. It returns a JSON with the unpacking process id (and status) that can be used in other calls|
+|Package unpacking status|GET|`/api/v3/packages`|Package uploading must be done by an authenticated user. It returns a JSON with the unpacking process id (and status) that can be used in other calls|
 
 ## Examples
 This sub-section lists examples of usage of the above described endpoints.
