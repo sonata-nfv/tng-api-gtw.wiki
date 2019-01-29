@@ -28,7 +28,7 @@ $ curl -X POST https://<platform IP address>/api/v3/users \
 
 The response will be something like
 
-```Json
+```json
 {
   "username":"me",
   "name":"My self",
@@ -43,6 +43,26 @@ The response will be something like
 }
 ```
 
+### Logging in
+User login can be done like the following.
+
+The request will be something like
+
+```sh
+$ curl -X POST https://<platform IP address>/api/v3/users/sessions \
+> -d '{"username":"me", "password":"m3"}' 
+```
+
+The response will be something like
+
+```json
+{
+  "token":"eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Im1lIiwibmFtZSI6Ik15IHNlbGYiLCJyb2xlIjoiZGV2ZWxvcGVyIiwiZW1haWwiOiJtZUBtZS5jb20iLCJsb2dpbl90aW1lIjoiMjAxOS0wMS0yOSAxMToyNjo1MyArMDAwMCIsImV4cGlyYXRpb25fdGltZSI6IjIwMTktMDEtMjkgMTI6MjY6NTMgKzAwMDAifQ.EYftj6NEZgsDo1VJpSM30V8FKzze8Ms6RMjHOU6Xg3A"
+}
+```
+
+This `token` is used for authentication in the other endpoints.
+
 # Authenticated user
 Authenticated users posess a token that they use in each request they do to the API, passing the token in the `Authorization` HTTP header, as a `bearer` token.
 
@@ -54,3 +74,4 @@ Authenticated users posess a token that they use in each request they do to the 
 |User deletion|DELETE|`/api/v3/users`|Only authenticated users with the role `admmin` can delete other users's data. Users with the other roles can only delete their own data.|
 |User logout|DELETE|`/api/v3/sessions`|Logging out means destroying the session that was created by logging in|
 |*|*|*|Any other endpoint or verb used should result in an error being returned (mostely `403 Forbidden`)|
+
