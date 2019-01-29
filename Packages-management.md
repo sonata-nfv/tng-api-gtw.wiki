@@ -21,11 +21,13 @@ Assuming the package is in the same folder where the command is executed and is 
 
 ```sh
 $ curl -X POST https://<platform IP address>/api/v3/packages \
-> -F package=@./package.tgo \
-> -F callback_url=http//example.com/call-back \
-> -F layer=''
+> -F "package=@./package.tgo" \
+> -F callback_url="http//example.com/call-back" \
+> -F layer=""
 > -F format=5GTANGO
 > -F skip_store=false
+
+Only the `package` field is mandatory. For the meaning of the other fields, please check the [tng-sdk-package](https://github.com/sonata-nfv/tng-sdk-package) repository.
 
 The response will be something like
 
