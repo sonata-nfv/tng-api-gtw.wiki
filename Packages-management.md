@@ -1,4 +1,4 @@
-This page explains the usage of the Gatekeeper in uploading packages. 
+This page explains the usage of the Gatekeeper in managing packages. 
 
 # Context 
 In 5GTANGO, assets like Network Services Descriptors (NSDs), Virtual Network Functions Descriptors (VNFDs), Test Descriptors (TDs), etc., enter the Catalogue aggregated in a **package**. These packages are generated and understood by the [tng-sdk-package](https://github.com/sonata-nfv/tng-sdk-package) component.
