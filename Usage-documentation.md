@@ -6,3 +6,4 @@ For your convenience, this page is just the entry point to the remaining usage d
 * [Configure new routes](configure-new-routes);
 * [Users management](users-management-usage);
 * [Packages management](packages-management);
+* [Requests management](requests-management);
