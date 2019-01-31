@@ -9,9 +9,10 @@ At the moment of writing, we support the following kinds of requests:
 * **Instantiate a service:**
 * **Terminate a service instance:**
 * **Instantiate a network slice:**
-* ** Terminate a network slice instance:**
+* **Terminate a network slice instance:**
 
-All the following features need an **authenticated user** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)).
+
+These operations are further explained in the following sub-sections. All of them need an **authenticated user** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)).
 
 # Instantiating a Service
 
