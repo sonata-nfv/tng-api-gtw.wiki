@@ -4,6 +4,15 @@ This page explains the usage of the Gatekeeper in making requests.
 
 In 5GTANGO, requests are implemented asynchronously, given that answering these requests is also an asynchronous process: e.g., allocating all the resources needed to instantiate a service.
 
+At the moment of writing, we support the following kinds of requests:
+
+* **Instantiate a service:**
+* **Terminate a service instance:**
+* **Instantiate a network slice:**
+* ** Terminate a network slice instance:**
+
+All the following features need an **authenticated user** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)).
+
 # Instantiating a Service
 
 # Terminating a Service
