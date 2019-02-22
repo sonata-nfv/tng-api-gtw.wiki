@@ -4,4 +4,5 @@ These pages are the follwoing:
 
 * [Gatekeeper router design](gatekeeper-router-design)
 * [User validation](user-validation)
-* [Throtling (a.k.a. rate limitation)](throtling)
+* [Throttling (a.k.a. rate limitation)](throtling)
+* [Readiness Liveliness probe](readiness-liveliness-probe-design)
