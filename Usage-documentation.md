@@ -7,3 +7,4 @@ For your convenience, this page is just the entry point to the remaining usage d
 * [Users management](users-management-usage);
 * [Packages management](packages-management);
 * [Requests management](requests-management);
+* [Readiness/Liveliness probe](readiness-liveliness-probe);
