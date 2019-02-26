@@ -1,4 +1,4 @@
-This wiki page summarises the design of the **Readiness/Liveness** probes in the [tng-api-gtw](https://github.com/sonata-nfv/tng-api-gtw) component. For its usage, please check 
+This wiki page summarises the design of the **Readiness/Liveness** probes in the [tng-api-gtw](https://github.com/sonata-nfv/tng-api-gtw) component. For its usage, please check [here](Readiness-Liveliness-probe).
 
 # Context
 ...
