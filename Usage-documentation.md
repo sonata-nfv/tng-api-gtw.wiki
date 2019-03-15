@@ -7,4 +7,8 @@ For your convenience, this page is just the entry point to the remaining usage d
 * [Users management](users-management-usage);
 * [Packages management](packages-management);
 * [Requests management](requests-management);
+* [Service instantiation or termination](service-instantiation-or-termination);
+* [Slice instantiation or termination](slice-instantiation-or-termination);
+* [Service scaling out or in](service-scaling-out-or-in);
+
 * [Readiness/Liveliness probe](readiness-liveliness-probe);
