@@ -243,3 +243,54 @@ x-content-type-options: nosniff
     "updated_at": "2019-03-15T15:42:17.268Z"
 }
 ```
+----
+$ http pre-int-sp-ath.5gtango.eu:32002/api/v3/users/sessions username=tango password=t4ng0
+HTTP/1.1 200 OK
+Content-Length: 297
+X-Timing: 0.316900452
+connection: close
+content-type: text/html;charset=utf-8
+server: thin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+
+{
+    "token": "eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRhbmdvIiwibmFtZSI6IjVHVEFOR08iLCJyb2xlIjoiYWRtaW4iLCJlbWFpbCI6InRhbmdvQHRhbmdvLmNvbSIsImxvZ2luX3RpbWUiOiIyMDE5LTAzLTE4IDE1OjEzOjA4ICswMDAwIiwiZXhwaXJhdGlvbl90aW1lIjoiMjAxOS0wMy0xOCAxNjoxMzowOCArMDAwMCJ9.eHRjzPD89PUmySGGq-x_3yuN6SC86VbyYSayBILPbJk"
+}
+
+$ TOKEN="eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6InRhbmdvIiwibmFtZSI6IjVHVEFOR08iLCJyb2xlIjoiYWRtaW4iLCJlbWFpbCI6InRhbmdvQHRhbmdvLmNvbSIsImxvZ2luX3RpbWUiOiIyMDE5LTAzLTE4IDE1OjEzOjA4ICswMDAwIiwiZXhwaXJhdGlvbl90aW1lIjoiMjAxOS0wMy0xOCAxNjoxMzowOCArMDAwMCJ9.eHRjzPD89PUmySGGq-x_3yuN6SC86VbyYSayBILPbJk"
+
+$ http pre-int-sp-ath.5gtango.eu:32002/api/v3/requests service_uuid=34b6a8a6-1398-4ba4-a43d-69e8647fc496 authorization:"bearer $TOKEN"
+HTTP/1.1 201 Created
+Content-Length: 467
+X-Timing: 2.2735886
+connection: close
+content-type: application/json
+server: thin
+x-content-type-options: nosniff
+
+{
+    "blacklist": "[]",
+    "callback": "",
+    "created_at": "2019-03-18T15:14:33.865Z",
+    "customer_email": null,
+    "customer_name": null,
+    "description": "",
+    "egresses": "[]",
+    "error": "",
+    "id": "d028b19a-ae4f-47c3-a196-e8c1c068c381",
+    "ingresses": "[]",
+    "instance_uuid": null,
+    "name": "",
+    "request_type": "CREATE_SERVICE",
+    "service": {
+        "name": "tango-nsd",
+        "uuid": "34b6a8a6-1398-4ba4-a43d-69e8647fc496",
+        "vendor": "eu.5gtango",
+        "version": "0.9"
+    },
+    "sla_id": null,
+    "status": "NEW",
+    "updated_at": "2019-03-18T15:14:33.865Z"
+}
