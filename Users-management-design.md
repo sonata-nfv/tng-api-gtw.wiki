@@ -14,54 +14,7 @@ Anonynous users are users that do not yet possess a token. Anonymous users can h
 |*|*|*|Any other endpoint or verb used without an authentication token should result in an error being returned (mostly `401 Unauthorized`)|
 
 ## Examples
-This sub-section lists examples of usage of the above described endpoints.
-
-### Creating a user
-Creating a user is accomplished by the following request and response.
-
-The request will be something like
-
-```sh
-$ curl -X POST https://<platform IP address>/api/v3/users \
-> -d '{"username":"me", "password":"m3", "name":"My self", "role":"developer", "email":"me@me.com"}' 
-```
-
-The response will be something like
-
-```json
-{
-  "username":"me",
-  "name":"My self",
-  "email":"me@me.com",
-  "role": {
-    "role":"developer",
-    "description":"Developer role"
-  },
-  "status":"active",
-  "created_at":"2019-01-29T11:19:00.601Z",
-  "updated_at":"2019-01-29T11:19:00.601Z"
-}
-```
-
-### Logging in
-User login can be done like the following.
-
-The request will be something like
-
-```sh
-$ curl -X POST https://<platform IP address>/api/v3/users/sessions \
-> -d '{"username":"me", "password":"m3"}' 
-```
-
-The response will be something like
-
-```json
-{
-  "token":"eyJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6Im1lIiwibmFtZSI6Ik15IHNlbGYiLCJyb2xlIjoiZGV2ZWxvcGVyIiwiZW1haWwiOiJtZUBtZS5jb20iLCJsb2dpbl90aW1lIjoiMjAxOS0wMS0yOSAxMToyNjo1MyArMDAwMCIsImV4cGlyYXRpb25fdGltZSI6IjIwMTktMDEtMjkgMTI6MjY6NTMgKzAwMDAifQ.EYftj6NEZgsDo1VJpSM30V8FKzze8Ms6RMjHOU6Xg3A"
-}
-```
-
-This `token` is used for authentication in the other endpoints.
+For some examples of usage of the above explained endpoints, please check the [Users management usage](Users-management-usage) wiki page.
 
 # Authenticated user
 Authenticated users posess a token that they use in each request they do to the API, passing the token in the `Authorization` HTTP header, as a `bearer` token.
