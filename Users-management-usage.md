@@ -1,9 +1,5 @@
 This page explains the usage of the Gatekeeper in managing users. 
 
-# Context 
-User Management in 5GTANGO is implemented through the [tng-gtk-usr](https://github.com/sonata-nfv/tng-gtk-usr) component.
-The Gatekeeper implements some rules, which are explained elsewhere, that complement that component.
-
 # Anonymous user
 Anonynous users are users that do not yet possess a token. Anonymous users can have access to the following APIs.
 
