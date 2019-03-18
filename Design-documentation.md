@@ -4,6 +4,6 @@ These pages are the follwoing:
 
 * [Gatekeeper router design](gatekeeper-router-design)
 * [User validation](user-validation)
-* [User management design](User-management-design)
+* [Users management design](Users-management-design)
 * [Throttling (a.k.a. rate limitation)](throttling)
 * [Readiness Liveliness probe](readiness-liveliness-probe-design)
