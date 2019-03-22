@@ -6,7 +6,7 @@ In 5GTANGO, assets like Network Services Descriptors (NSDs), Virtual Network Fun
 Uploading packages is an inherently asynchronous process, given its possible big size. The other operations are synchronous.
 
 # Package uploading
-Uploading a package is an operation for **authenticated users** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)). It is common to both the Service Platform and the Verification and Validation Platform, and therefore is implemented in the [tng-sdk-common](https://github.com/sonata-nfv/tng-sdk-common).
+Uploading a package is an operation for **authenticated users** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)). It is common to both the Service Platform and the Verification and Validation Platform, and therefore is implemented in the [tng-gtk-common](https://github.com/sonata-nfv/tng-gtk-common).
 
 |**Action**|**Verb**|**Endpoint**|**Comments**|
 |:----:|:---:|---------------------------------------------------|---|
