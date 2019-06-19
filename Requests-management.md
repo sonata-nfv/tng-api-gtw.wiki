@@ -3,24 +3,30 @@ This page explains the usage of the Gatekeeper in making (network service lifecy
 At the moment of writing, we support the following kinds of requests:
 
 * Network services:
-    * **Instantiate a service:** 
-    * **Scale a service instance:** 
-    * **Terminate a service instance:** 
+    * **Instantiate a service:** to deploy an instance of a Network Service Descriptor (NSD); 
+    * **Scale a service instance:** to scale out or in a deployed instance of an NSD;
+    * **Terminate a service instance:** to terminate a deployed instance of an NSD;
 * Network slices:
-    * **Instantiate a network slice:** 
-    * **Terminate a network slice instance:**
-* **Listing requests:**  
+    * **Instantiate a network slice:** to deploy an instance of a Network Slice Template (NST), which implies instantiating all services that are part of the template and interconnecting them;
+    * **Terminate a network slice instance:** to terminate a deployed instance of a NST, which implies terminating all service instances that were instantiated when the NST has been instantiated and disconnecting them;
+* **Listing requests:** listing requests done.
 
 All of them need an **authenticated user** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)).
 
 # Instantiating a network service
+To instantiate a network service means to deploy an instance of a service described by an NSD.
 
 # Scaling a network service instance
+to scale out or in a deployed instance of an NSD
 
 # Terminating a network service instance
+to terminate a deployed instance of an NSD
 
 # Instantiating a network slice
+to deploy an instance of a Network Slice Template (NST), which implies instantiating all services that are part of the template and interconnecting them
 
 # Terminating a network slice
+to terminate a deployed instance of a NST, which implies terminating all service instances that were instantiated when the NST has been instantiated and disconnecting them;
 
 # Listing existing requests
+listing requests done
