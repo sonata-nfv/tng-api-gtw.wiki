@@ -58,12 +58,13 @@ For further details on this feature, please check [here](https://github.com/sona
 
 # Instantiating a network slice
 to deploy an instance of a Network Slice Template (NST), which implies instantiating all services that are part of the template and interconnecting them
+[documentation on the Slice Manager](https://github.com/sonata-nfv/tng-slice-mngr)
 
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
 
 # Terminating a network slice
 to terminate a deployed instance of a NST, which implies terminating all service instances that were instantiated when the NST has been instantiated and disconnecting them;
-
+[documentation on the Slice Manager](https://github.com/sonata-nfv/tng-slice-mngr)
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
 
 # Listing existing requests
