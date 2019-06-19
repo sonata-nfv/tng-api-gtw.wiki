@@ -29,38 +29,17 @@ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
 ```
 
 There are the following optional fields for requesting a network service instantiation:
-*         "blacklist": [],
-        "callback": "",
-        "created_at": "2019-06-18T10:17:19.483Z",
-        "customer_email": "",
-        "customer_name": "",
-        "description": "",
-        "duration": 0.0,
-        "egresses": [],
-        "error": "",
-        "flavor": null,
-        "function_uuids": null,
-        "id": "995f7b3e-0c4e-42f4-8636-e57b50796aac",
-        "ingresses": [],
-        "instance_uuid": "af975f51-6397-4112-99e5-a665691fa578",
-        "mapping": [],
-        "name": null,
-        "number_of_instances": null,
-        "request_type": "TERMINATE_SERVICE",
-        "scaling_type": null,
-        "service_uuid": null,
-        "sla_id": "",
-        "status": "READY",
-        "updated_at": "2019-06-18T10:17:24.659Z",
-        "vim_list": [],
-        "vim_uuid": "",
-        "vnf_uuid": "",
-        "vnfd_uuid": ""
+* `blacklist`: an array of strings to be interpreted by the MANO as 'VIMs where not to deploy service instances', defaults to an empty array ('[]');
+* `callback`: a string with a valid URL to which a `POST` with the complete result will be done upon the completion of the request. Given the asynchronous nature of these requests, this field may be used by the API's clients to be notified;
+* `description`: a free format text, usually longer than `name`(see below), describing the service instance, defaults to '';
+* `egresses`: an array of strings to be interpreted by the MANO as 'Network Access Points to which the service instance egress points should be connected to', defaults to an empty array ('[]');
+* `ingresses`: an array of strings to be interpreted by the MANO as 'Network Access Points to which the service instance ingress points should be connected to', defaults to an empty array ('[]');
+* `name`: a free format text describing the service instance, defaults to ''; 
+* `sla_id`: a string with the UUID of the SLA that this NS is associated with (for further details on this please check 
 
+An example of the output of such a request is exemplified [below](#listing-existing-requests).
 
-An example of the output of such a request provides several fields, namely a `status` and an `instance_uuid` that can be used for other operations.
-
-For further details on this feature, namely extra fields that might influence the result of the request, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
+For further details on this feature please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
 
 # Scaling a network service instance
 to scale out or in a deployed instance of an NSD
