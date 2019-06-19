@@ -17,25 +17,25 @@ All of them need an **authenticated user** (see [Users management usage](https:/
 To instantiate a network service means to deploy an instance of a service described by an NSD. For this, and assuming the NSD UUID is stored in an enviroment variable called `NSD_UUID`, we can request the instantiation with the command
 
 ```sh
-curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
-  -d '{"service_uuid":"$NSD_UUID", "request_type":"CREATE_SERVICE"}'
+$ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
+>  -d '{"service_uuid":"$NSD_UUID", "request_type":"CREATE_SERVICE"}'
 ```
 
 The above command is so often used that we made the `request_type` parameter equal to `CREATE_SERVICE` by default, so the above is equivalent to 
 
 ```sh
-curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
-  -d '{"service_uuid":"$NSD_UUID"}'
+$ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
+>  -d '{"service_uuid":"$NSD_UUID"}'
 ```
 
 There are the following optional fields for requesting a network service instantiation:
 * `blacklist`: an array of strings to be interpreted by the MANO as 'VIMs where not to deploy service instances', defaults to an empty array ('[]');
-* `callback`: a string with a valid URL to which a `POST` with the complete result will be done upon the completion of the request. Given the asynchronous nature of these requests, this field may be used by the API's clients to be notified;
-* `description`: a free format text, usually longer than `name`(see below), describing the service instance, defaults to '';
+* `callback`: a string with a valid URL to which a `POST` with the complete result will be done upon the completion of the request. Given the asynchronous nature of these requests, this field may be used by the API's clients to be notified. Defaults to an empty string ('');
+* `description`: a free format text, usually longer than `name`(see below), describing the service instance, defaults to an empty string ('');
 * `egresses`: an array of strings to be interpreted by the MANO as 'Network Access Points to which the service instance egress points should be connected to', defaults to an empty array ('[]');
 * `ingresses`: an array of strings to be interpreted by the MANO as 'Network Access Points to which the service instance ingress points should be connected to', defaults to an empty array ('[]');
-* `name`: a free format text describing the service instance, defaults to ''; 
-* `sla_id`: a string with the UUID of the SLA that this NS is associated with (for further details on this please check 
+* `name`: a free format text describing the service instance, defaults to an empty string (''); 
+* `sla_id`: a string with the UUID of the SLA that this NS is associated with (for further details on this please check [the documentation on the SLA Manager](https://github.com/sonata-nfv/tng-sla-mgmt)), defaults to an empty string ('');
 
 An example of the output of such a request is exemplified [below](#listing-existing-requests).
 
@@ -50,8 +50,8 @@ For further details on this feature, please check [here](https://github.com/sona
 To terminate a deployed instance of a network service means to destroy an instance of a service that has been deployed previously and of which we posess the instance UUID. For this, and assuming the instance UUID is stored in an enviroment variable called `INSTANCE_UUID`, we can request the termination with the command
 
 ```sh
-curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
-  -d '{"instance_uuid":"$INSTANCE_UUID", "request_type":"TERMINATE_SERVICE"}'
+$ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
+>  -d '{"instance_uuid":"$INSTANCE_UUID", "request_type":"TERMINATE_SERVICE"}'
 ```
 
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
@@ -70,7 +70,7 @@ For further details on this feature, please check [here](https://github.com/sona
 To list existing requests is to query the API with the command
 
 ```sh
-curl -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests"
+$ curl -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests"
 ```
 
 ```
@@ -110,7 +110,7 @@ curl -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests"
 If a specific request is wanted, and its UUID is stored in an environment variable named `REQUEST_UUID`, then the command
 
 ```sh
-curl -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests/$REQUEST_UUID"
+$ curl -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests/$REQUEST_UUID"
 ```
 
 will fetch it.
