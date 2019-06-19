@@ -8,3 +8,4 @@ These pages are the follwoing:
 * [Packages management design](Packages-management-design)
 * [Throttling (a.k.a. rate limitation)](throttling)
 * [Readiness Liveliness probe](readiness-liveliness-probe-design)
+* [Requests management](Requests-management-design)
