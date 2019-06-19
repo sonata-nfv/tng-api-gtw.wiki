@@ -61,11 +61,11 @@ There are the following optional fields for requesting a network service instant
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
 
 # Instantiating a network slice
-To instantiate a network slice is to deploy an instance of a Network Slice Template (NST), which implies instantiating all services that are part of the template and interconnecting them.
+To instantiate a network slice is to deploy an instance of a Network Slice Template (NST), which implies instantiating all services that are part of the template and interconnecting them. For this, and assuming the NST UUID is stored in an enviroment variable called `NST_UUID`, we can request the instantiation with the command
 
 ```sh
 $ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
->  -d '{"service_uuid":"$NSD_UUID", "request_type":"CREATE_SERVICE"}'
+>  -d '{"nst_id":"$NST_UUID", "request_type":"CREATE_SLICE"}'
 ```
 
 [documentation on the Slice Manager](https://github.com/sonata-nfv/tng-slice-mngr)
@@ -73,7 +73,15 @@ $ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/Slice-management).
 
 # Terminating a network slice
-to terminate a deployed instance of a NST, which implies terminating all service instances that were instantiated when the NST has been instantiated and disconnecting them;
+to terminate ;
+To terminate a deployed instance of a NST is to terminate all service instances that were instantiated when the NST has been instantiated and disconnecting them. For this, and assuming the Network Slice instance UUID is stored in an enviroment variable called `INSTANCE_UUID `, we can request the instantiation with the command
+
+```sh
+$ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
+>  -d '{"instance_uuid":"$INSTANCE_UUID", "request_type":"TERMINATE_SLICE"}'
+```
+
+
 [documentation on the Slice Manager](https://github.com/sonata-nfv/tng-slice-mngr)
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/Slice-management).
 
