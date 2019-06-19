@@ -24,7 +24,8 @@ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
 The above command is so often used that we made the `request_type` parameter equal to `CREATE_SERVICE` by default, so the above is equivalent to 
 
 ```sh
-curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" -d '{"service_uuid":"$NSD_UUID"}'
+curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
+  -d '{"service_uuid":"$NSD_UUID"}'
 ```
 
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
