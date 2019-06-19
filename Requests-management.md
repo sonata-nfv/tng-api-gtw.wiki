@@ -45,6 +45,18 @@ For further details on this feature please check [here](https://github.com/sonat
 # Scaling a network service instance
 to scale out or in a deployed instance of an NSD
 
+scaling_type: `ADD_VNF`
+    service_instance_uuid: <uuid of the service instance that needs to be scaled>
+    vnfd_uuid: <uuid of the vnfd of the vnf that needs to be added>
+    number_of_instances: (this one is optional, if absent, MANO will asume 1) <integer indication how many instances of this VNF should be added>
+    constraints: (this one is optional)
+        vim_uuid: <uuid of the VIM the new VNF should be deployed on>
+
+scaling_type: `REMOVE_VNF`
+     service_instance_uuid: <uuid of the service instance that needs to be scaled>
+     vnfd_uuid: <uuid of the vnf that should be removed>
+     number_of_instances: <integer>
+
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
 
 # Terminating a network service instance
