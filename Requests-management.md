@@ -24,6 +24,7 @@ to scale out or in a deployed instance of an NSD
 # Terminating a network service instance
 to terminate a deployed instance of an NSD
 
+curl -X POST -H “authorization: bearer <token>” http://<SP url>/api/v3/requests -d '{"instance_uuid":"<NS2 service instance uuid>, “request_type”:”TERMINATE_SERVICE"}'
 # Instantiating a network slice
 to deploy an instance of a Network Slice Template (NST), which implies instantiating all services that are part of the template and interconnecting them
 
