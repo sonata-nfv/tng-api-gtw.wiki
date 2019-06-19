@@ -38,10 +38,10 @@ To list existing requests is to query the API with the command
 curl -H “authorization: bearer $TOKEN” "$SP_URL/api/v3/requests"
 ```
 
-If a specific request is wanted, and its UUID is stored in an environment variable named `REQUEST_UUI`, then the command
+If a specific request is wanted, and its UUID is stored in an environment variable named `REQUEST_UUID`, then the command
 
 ```sh
-curl -H “authorization: bearer $TOKEN” "$SP_URL/api/v3/requests/$REQUEST_UUI"
+curl -H “authorization: bearer $TOKEN” "$SP_URL/api/v3/requests/$REQUEST_UUID"
 ```
 
 will fetch it.
