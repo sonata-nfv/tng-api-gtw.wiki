@@ -35,5 +35,13 @@ to terminate a deployed instance of a NST, which implies terminating all service
 To list existing requests is to query the API with the command
 
 ```sh
-curl -H “authorization: bearer $TOKEN” "http://$SP_URL/api/v3/requests"
+curl -H “authorization: bearer $TOKEN” "$SP_URL/api/v3/requests"
 ```
+
+If a specific request is wanted, and its UUID is stored in an environment variable named `REQUEST_UUI`, then the command
+
+```sh
+curl -H “authorization: bearer $TOKEN” "$SP_URL/api/v3/requests/$REQUEST_UUI"
+```
+
+will fetch it.
