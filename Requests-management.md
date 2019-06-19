@@ -32,3 +32,5 @@ to terminate a deployed instance of a NST, which implies terminating all service
 
 # Listing existing requests
 To list existing requests is to query the API with the command
+
+curl -X POST -H “authorization: bearer <token>” http://<SP url>/api/v3/requests -d '{"service_uuid":"<NS2 service uuid>"}'
