@@ -11,11 +11,11 @@ At the moment of writing, we support the following kinds of requests:
     * **Terminate a network slice instance:** to terminate a deployed instance of a NST, which implies terminating all service instances that were instantiated when the NST has been instantiated and disconnecting them;
 * **Listing requests:** listing requests done.
 
-All of them need an **authenticated user** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)).
+All of them need an **authenticated user** (see [Users management usage](https://github.com/sonata-nfv/tng-api-gtw/wiki/Users-management-usage#authenticated-user)). In the examples below we are assuming that the login token obtained is stored in an environment variable named `TOKEN`. The URL of the Service Platform is saved in an environment variable named `SP_URL`.
 
 # Instantiating a network service
 To instantiate a network service means to deploy an instance of a service described by an NSD.
-
+curl -X POST -H “authorization: bearer <token>” http://$SP_URL/api/v3/requests -d '{"service_uuid":"<NS2 service uuid>"}'
 https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination
 
 # Scaling a network service instance
@@ -34,4 +34,6 @@ to terminate a deployed instance of a NST, which implies terminating all service
 # Listing existing requests
 To list existing requests is to query the API with the command
 
-curl -X POST -H “authorization: bearer <token>” http://<SP url>/api/v3/requests -d '{"service_uuid":"<NS2 service uuid>"}'
+```sh
+curl -H “authorization: bearer $TOKEN” "http://$SP_URL/api/v3/requests"
+```
