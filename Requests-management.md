@@ -61,10 +61,16 @@ There are the following optional fields for requesting a network service instant
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
 
 # Instantiating a network slice
-to deploy an instance of a Network Slice Template (NST), which implies instantiating all services that are part of the template and interconnecting them
+To instantiate a network slice is to deploy an instance of a Network Slice Template (NST), which implies instantiating all services that are part of the template and interconnecting them.
+
+```sh
+$ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
+>  -d '{"service_uuid":"$NSD_UUID", "request_type":"CREATE_SERVICE"}'
+```
+
 [documentation on the Slice Manager](https://github.com/sonata-nfv/tng-slice-mngr)
 
-For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
+For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/slice-instantiation-or-termination).
 
 # Terminating a network slice
 to terminate a deployed instance of a NST, which implies terminating all service instances that were instantiated when the NST has been instantiated and disconnecting them;
