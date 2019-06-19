@@ -29,4 +29,4 @@ to deploy an instance of a Network Slice Template (NST), which implies instantia
 to terminate a deployed instance of a NST, which implies terminating all service instances that were instantiated when the NST has been instantiated and disconnecting them;
 
 # Listing existing requests
-listing requests done
+To list existing requests is to query the API with the command
