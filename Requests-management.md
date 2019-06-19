@@ -34,7 +34,8 @@ There are the following optional fields for requesting a network service instant
 * `description`: a free format text, usually longer than `name`(see below), describing the service instance, defaults to an empty string ('');
 * `egresses`: an array of strings to be interpreted by the MANO as 'Network Access Points to which the service instance egress points should be connected to', defaults to an empty array ('[]');
 * `ingresses`: an array of strings to be interpreted by the MANO as 'Network Access Points to which the service instance ingress points should be connected to', defaults to an empty array ('[]');
-* `name`: a free format text describing the service instance, defaults to an empty string (''); 
+* `name`: a free format text describing the service instance, defaults to an empty string ('');
+* `request_type`: a string stating the type of the request, which in this case is `CREATE_SERVICE`. Defaults to `CREATE_SERVICE`; 
 * `sla_id`: a string with the UUID of the SLA that this NS is associated with (for further details on this please check [the documentation on the SLA Manager](https://github.com/sonata-nfv/tng-sla-mgmt)), defaults to an empty string ('');
 
 An example of the output of such a request is exemplified [below](#listing-existing-requests).
@@ -53,6 +54,9 @@ To terminate a deployed instance of a network service means to destroy an instan
 $ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
 >  -d '{"instance_uuid":"$INSTANCE_UUID", "request_type":"TERMINATE_SERVICE"}'
 ```
+
+There are the following optional fields for requesting a network service instantiation:
+* `callback`: a string with a valid URL to which a `POST` with the complete result will be done upon the completion of the request. Given the asynchronous nature of these requests, this field may be used by the API's clients to be notified. Defaults to an empty string ('');
 
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
 
