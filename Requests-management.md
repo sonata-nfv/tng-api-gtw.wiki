@@ -16,6 +16,8 @@ All of them need an **authenticated user** (see [Users management usage](https:/
 # Instantiating a network service
 To instantiate a network service means to deploy an instance of a service described by an NSD.
 
+https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination
+
 # Scaling a network service instance
 to scale out or in a deployed instance of an NSD
 
