@@ -70,12 +70,12 @@ $ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
 
 [documentation on the Slice Manager](https://github.com/sonata-nfv/tng-slice-mngr)
 
-For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/slice-instantiation-or-termination).
+For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/Slice-management).
 
 # Terminating a network slice
 to terminate a deployed instance of a NST, which implies terminating all service instances that were instantiated when the NST has been instantiated and disconnecting them;
 [documentation on the Slice Manager](https://github.com/sonata-nfv/tng-slice-mngr)
-For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
+For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/Slice-management).
 
 # Listing existing requests
 To list existing requests is to query the API with the command
