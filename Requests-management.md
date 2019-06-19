@@ -28,7 +28,39 @@ curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
   -d '{"service_uuid":"$NSD_UUID"}'
 ```
 
-For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
+There are the following optional fields for requesting a network service instantiation:
+*         "blacklist": [],
+        "callback": "",
+        "created_at": "2019-06-18T10:17:19.483Z",
+        "customer_email": "",
+        "customer_name": "",
+        "description": "",
+        "duration": 0.0,
+        "egresses": [],
+        "error": "",
+        "flavor": null,
+        "function_uuids": null,
+        "id": "995f7b3e-0c4e-42f4-8636-e57b50796aac",
+        "ingresses": [],
+        "instance_uuid": "af975f51-6397-4112-99e5-a665691fa578",
+        "mapping": [],
+        "name": null,
+        "number_of_instances": null,
+        "request_type": "TERMINATE_SERVICE",
+        "scaling_type": null,
+        "service_uuid": null,
+        "sla_id": "",
+        "status": "READY",
+        "updated_at": "2019-06-18T10:17:24.659Z",
+        "vim_list": [],
+        "vim_uuid": "",
+        "vnf_uuid": "",
+        "vnfd_uuid": ""
+
+
+An example of the output of such a request provides several fields, namely a `status` and an `instance_uuid` that can be used for other operations.
+
+For further details on this feature, namely extra fields that might influence the result of the request, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
 
 # Scaling a network service instance
 to scale out or in a deployed instance of an NSD
@@ -36,9 +68,12 @@ to scale out or in a deployed instance of an NSD
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
 
 # Terminating a network service instance
-to terminate a deployed instance of an NSD
+To terminate a deployed instance of a network service means to destroy an instance of a service that has been deployed previously and of which we posess the instance UUID. For this, and assuming the instance UUID is stored in an enviroment variable called `INSTANCE_UUID`, we can request the termination with the command
 
-curl -X POST -H “authorization: bearer <token>” http://<SP url>/api/v3/requests -d '{"instance_uuid":"<NS2 service instance uuid>, “request_type”:”TERMINATE_SERVICE"}'
+```sh
+curl -X POST -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests" \
+  -d '{"instance_uuid":"$INSTANCE_UUID", "request_type":"TERMINATE_SERVICE"}'
+```
 
 For further details on this feature, please check [here](https://github.com/sonata-nfv/tng-gtk-sp/wiki/service-instantiation-or-termination).
 
@@ -57,6 +92,40 @@ To list existing requests is to query the API with the command
 
 ```sh
 curl -H “authorization:bearer $TOKEN” "$SP_URL/api/v3/requests"
+```
+
+```
+[
+    {
+        "blacklist": [],
+        "callback": "",
+        "created_at": "2019-06-18T10:17:19.483Z",
+        "customer_email": "",
+        "customer_name": "",
+        "description": "",
+        "duration": 0.0,
+        "egresses": [],
+        "error": "",
+        "flavor": null,
+        "function_uuids": null,
+        "id": "995f7b3e-0c4e-42f4-8636-e57b50796aac",
+        "ingresses": [],
+        "instance_uuid": "af975f51-6397-4112-99e5-a665691fa578",
+        "mapping": [],
+        "name": null,
+        "number_of_instances": null,
+        "request_type": "TERMINATE_SERVICE",
+        "scaling_type": null,
+        "service_uuid": null,
+        "sla_id": "",
+        "status": "READY",
+        "updated_at": "2019-06-18T10:17:24.659Z",
+        "vim_list": [],
+        "vim_uuid": "",
+        "vnf_uuid": "",
+        "vnfd_uuid": ""
+    }
+]
 ```
 
 If a specific request is wanted, and its UUID is stored in an environment variable named `REQUEST_UUID`, then the command
