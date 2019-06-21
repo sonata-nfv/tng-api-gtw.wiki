@@ -1,17 +1,22 @@
 This wiki page is part of the [usage pages](Usage-documentation) of [5GTANGO's SONATA Service and Verification and Validation Platforms](https://github.com/sonata-nfv).
 
 # Platform settings
-5GTANGO's Verification and Validation Platform (V&V) supports the setting of different Service Platforms (SPs) where services can be instantiated and tested. These setting are done through the endpoint
+5GTANGO's Verification and Validation (V&V) Platform supports the setting of different Service Platforms (SPs) where services can be instantiated and tested. These setting are done through the endpoint
  
 ```sh
-/api/v3/settings/platforms
+$ curl "$VNV_URL/api/v3/settings/platforms"
 ```
 
 This endpoint maps directly to the [V&V's Platform Adapter component](https://github.com/sonata-nfv/tng-vnv-platform-adapter). Further details can be checked in [that component's wiki pages](https://github.com/sonata-nfv/tng-vnv-platform-adapter/wiki/sps#tng-vnv-platform-adapterservice_platforms).
 
 # VIMs' settings
+5GTANGO's Service Platform (SP) supports the definition of multiple VIMs through the following endpoint:
+ 
+```sh
+$ curl "$VNV_URL/api/v3/settings/vims"
+```
 
-`/api/v3/settings/vims`|Manages VIM's settings
+This endpoint maps directly to the [SP's Infrastructure Abstraction component](https://github.com/sonata-nfv/tng-sp-ia). Further details can be checked in [that component's wiki pages](https://github.com/sonata-nfv/tng-sp-ia/wiki/Rest-API-Reference#vims).
 
 # WIMs' settings
 `/api/v3/settings/wims`|Manages WIM's settings
