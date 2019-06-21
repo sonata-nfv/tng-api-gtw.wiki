@@ -13,10 +13,16 @@ This endpoint maps directly to the [V&V's Platform Adapter component](https://gi
 5GTANGO's Service Platform (SP) supports the definition of multiple VIMs through the following endpoint:
  
 ```sh
-$ curl "$VNV_URL/api/v3/settings/vims"
+$ curl "$SP_URL/api/v3/settings/vims"
 ```
 
-This endpoint maps directly to the [SP's Infrastructure Abstraction component](https://github.com/sonata-nfv/tng-sp-ia). Further details can be checked in [that component's wiki pages](https://github.com/sonata-nfv/tng-sp-ia/wiki/Rest-API-Reference#vims).
+This endpoint [maps directly](https://github.com/sonata-nfv/tng-api-gtw/blob/master/tng-router/config/sp_routes.yml#L152) to the [SP's Infrastructure Abstraction component](https://github.com/sonata-nfv/tng-sp-ia). Further details can be checked in [that component's wiki pages](https://github.com/sonata-nfv/tng-sp-ia/wiki/Rest-API-Reference#vims).
 
 # WIMs' settings
-`/api/v3/settings/wims`|Manages WIM's settings
+5GTANGO's Service Platform (SP) supports the definition of multiple WIMs through the following endpoint:
+ 
+```sh
+$ curl "$SP_URL/api/v3/settings/wims"
+```
+
+This endpoint [maps directly](https://github.com/sonata-nfv/tng-api-gtw/blob/master/tng-router/config/sp_routes.yml#L152) to the [SP's Infrastructure Abstraction component](https://github.com/sonata-nfv/tng-sp-ia). Further details can be checked in [that component's wiki pages](https://github.com/sonata-nfv/tng-sp-ia/wiki/Rest-API-Reference#wims).
