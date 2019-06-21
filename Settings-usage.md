@@ -25,4 +25,4 @@ This endpoint [maps directly](https://github.com/sonata-nfv/tng-api-gtw/blob/mas
 $ curl "$SP_URL/api/v3/settings/wims"
 ```
 
-This endpoint [maps directly](https://github.com/sonata-nfv/tng-api-gtw/blob/master/tng-router/config/sp_routes.yml#L152) to the [SP's Infrastructure Abstraction component](https://github.com/sonata-nfv/tng-sp-ia). Further details can be checked in [that component's wiki pages](https://github.com/sonata-nfv/tng-sp-ia/wiki/Rest-API-Reference#wims).
+This endpoint [maps directly](https://github.com/sonata-nfv/tng-api-gtw/blob/master/tng-router/config/sp_routes.yml#L157) to the [SP's Infrastructure Abstraction component](https://github.com/sonata-nfv/tng-sp-ia). Further details can be checked in [that component's wiki pages](https://github.com/sonata-nfv/tng-sp-ia/wiki/Rest-API-Reference#wims).
