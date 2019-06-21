@@ -7,6 +7,8 @@ This wiki page is part of the [usage pages](Usage-documentation) of [5GTANGO's S
 /api/v3/settings/platforms
 ```
 
+Further details can be checked [here](https://github.com/sonata-nfv/tng-vnv-platform-adapter/wiki/sps#tng-vnv-platform-adapterservice_platforms).
+
 # VIMs' settings
 
 `/api/v3/settings/vims`|Manages VIM's settings
