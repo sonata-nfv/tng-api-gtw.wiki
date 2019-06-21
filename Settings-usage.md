@@ -1,7 +1,11 @@
-This wiki page is part of the [usage pages](Usage-documentation) of [5GTANGO's SONATA Service Platform](https://github.com/sonata-nfv).
+This wiki page is part of the [usage pages](Usage-documentation) of [5GTANGO's SONATA Service and Verification and Validation Platforms](https://github.com/sonata-nfv).
 
 # Platform settings
-`/api/v3/settings/platforms`|[Manages platform's settings
+5GTANGO's Verification and Validation Platform (V&V) supports the setting of different Service Platforms (SPs) where services can be instantiated and tested. These setting are done through the endpoint
+ 
+```sh
+/api/v3/settings/platforms
+```
 
 # VIMs' settings
 
