@@ -1,4 +1,4 @@
-This wiki page is part of the usage pages of 5GTANGO's 
+This wiki page is part of the [usage pages](Usage-documentation) of [5GTANGO's SONATA Service Platform](https://github.com/sonata-nfv).
 
 # Platform settings
 `/api/v3/settings/platforms`|[Manages platform's settings
