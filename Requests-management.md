@@ -5,6 +5,7 @@ At the moment of writing, we support the following kinds of requests:
 * Network services:
     * **Instantiate a service:** to deploy an instance of a Network Service Descriptor (NSD); 
     * **Scale a service instance:** to scale out or in a deployed instance of an NSD;
+    * **Migrate a service instance:** to migrate a deployed instance to a different node or VIM;
     * **Terminate a service instance:** to terminate a deployed instance of an NSD;
 * Network slices:
     * **Instantiate a network slice:** to deploy an instance of a Network Slice Template (NST), which implies instantiating all services that are part of the template and interconnecting them;
